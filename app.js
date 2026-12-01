@@ -283,7 +283,8 @@
     "mu.c8": "Cover of PRISM: a glass prism on a wooden table, casting a rainbow.",
     "mu.c9": "Cover of FEVER: a hand drum steaming on the floor of a sunlit room.",
     "mu.note": "Nothing downloads until you press play; each song is about 5 to 8 MB. They're listed in the order they were made.",
-    "mu.youtube": "More AI music on YouTube ↗",
+    "mu.soundcloud": "More on SoundCloud ↗",
+    "mu.youtube": "More on YouTube ↗",
 
     "rs.name": "Research",
     "rs.kicker": "private, in progress",
@@ -316,6 +317,7 @@
     "ct.copy": "Copy address",
     "ct.issues": "Report a problem:",
     "ct.channels": "Elsewhere:",
+    "ct.soundcloud": "SoundCloud (more songs) ↗",
     "ct.youtube": "YouTube (AI music) ↗",
     "ct.tiktok": "TikTok (an AI short-drama series) ↗",
     "ct.facebook": "Facebook (AI fantasy shorts) ↗",
