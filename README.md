@@ -24,9 +24,9 @@ eye E.
 | Editorial Doll | Three looks rendered by Editorial Doll, what the atelier does, and links to its showcase page and 34-second demo. Marked coming soon: it is not public yet and will open in the browser with no sign-in, as the GitHub profile says. |
 | The Starry Night | Three GPU renders from the starry-night-3d README (at E, stepping aside, inside the sky), links to the live work, and six of the 29 other paintings the same engine renders, with links to its witness, odyssey and atlas modes. |
 | The Returning Passage | Marked 尚未公開 (not public yet). Three screenshots from the Godot version (12 s, 80 s, 95 s), the seven sections of the 780-second piece, how the stone, inscriptions and sound are made, and its status: finished and run on Linux and Windows, not released. No link: the repository is private and there is no public version. |
-| Music | Nine songs made with Suno on 2026-11-30, in the order they were made: cover, title, length and the browser's own `<audio controls preload="none">` player. Nothing downloads until play; starting one song pauses the others. |
+| Music | Nine songs made with Suno on 2026-11-30, in the order they were made: cover, title, length and the browser's own `<audio controls preload="none">` player. Nothing downloads until play; starting one song pauses the others. Links at the end point to SoundCloud and YouTube for more. |
 | Research | Night. Leniarium (with one Round 3 simulation frame), Aletheia and the anti-reversing study: the question each asks and what holds so far. No links: all three repositories are private. |
-| Contact | Email, copy button, GitHub and issue links for the five public tool and work repositories. |
+| Contact | Email, copy button, GitHub and issue links for the five public tool and work repositories, then plain links to the other channels: SoundCloud (more songs), YouTube (AI music), TikTok (the AI short-drama series 碎碎平安代罵服務) and Facebook (AI fantasy shorts). Links only, never embeds, so the page still makes no third-party requests. |
 | Notes | Numbered footnotes (in order of first appearance) with every limit the page relies on. |
 
 The checkwash demo plays once when it scrolls into view and then rests on its
