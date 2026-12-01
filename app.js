@@ -14,8 +14,8 @@
  *      and projects them with a real perspective camera. At E the tiles land
  *      exactly on the painting; anywhere else it opens up in depth. Renders on
  *      demand only.
- *   4. The hero (scroll), the checkwash demo, the Returning Passage light
- *      sweep, the header and the copy buttons.
+ *   4. The hero (scroll), the checkwash demo, the header, the music players
+ *      and the copy buttons.
  */
 (function () {
   "use strict";
@@ -35,7 +35,7 @@
   const EN = {
     "meta.title": "Nelson · Independent developer in Taipei",
     "meta.desc":
-      "Nelson (@taipei49314), an independent developer in Taipei making everyday developer tools and interactive visual works: checkwash catches tests that were loosened, boundary-unpack extracts untrusted archives safely on Linux; The Starry Night from One Viewpoint is a painting you can walk into, Editorial Doll is a digital styling atelier, and The Returning Passage is still in progress.",
+      "Nelson (@taipei49314), an independent developer in Taipei making everyday developer tools and interactive visual works: checkwash catches tests that were loosened, boundary-unpack extracts untrusted archives safely on Linux; The Starry Night from One Viewpoint is a painting you can walk into, Editorial Doll is a digital styling atelier, The Returning Passage is a 13-minute interactive short, and there are nine songs made with Suno and three studies in progress.",
 
     "nav.skip": "Skip to the works",
     "nav.label": "Primary",
@@ -47,6 +47,8 @@
 
     "name.sn": "The Starry Night from One Viewpoint",
     "name.ps": "The Returning Passage",
+    "name.le": "Leniarium",
+    "name.ar": "Anti-reversing study",
 
     "hero.alt":
       "The Starry Night as starry-night-3d renders it from point E: swirling sky, moon, cypress and village.",
@@ -55,7 +57,7 @@
     "hero.eyebrow": "Nelson · independent developer in Taipei",
     "hero.title": "Tools for every day.<br />Works you can just open.",
     "hero.sub":
-      "The developer tools are light and run on your own machine, to spare you a few pitfalls. The works are 3D visuals, interactive stories and digital styling.",
+      "The developer tools are light and run on your own machine, to spare you a few pitfalls. The works are 3D visuals, interactive stories, digital styling and music, and there are a few studies in progress too.",
     "hero.ctaWorks": "See the work ›",
     "hero.cue": "Scroll to stand where the painter stood",
     "hero.moving":
@@ -63,14 +65,19 @@
     "hero.locked":
       'Right here: point E. Only from this one point do the pieces form The Starry Night.<sup><a href="#fn-1" id="ref-1a">1</a></sup>',
     "hero.bridgeTitle": "This painting<br />is one of my works.",
-    "hero.bridgeSub": "Below: two developer tools and two more works.",
+    "hero.bridgeSub": "Below: two developer tools, two more works, nine songs and three studies.",
     "hero.mapCw": "Catch loosened tests",
     "hero.mapBu": "Unpack archives safely",
     "hero.mapEd": "Turn outfits into a proposal",
     "hero.mapPs": "Light wakes the words",
+    "hero.mapMu": "Bilingual dance tracks",
+    "hero.mapMuName": "Nine songs",
+    "hero.mapRs": "Artificial life, symbols, reversing",
+    "hero.mapRsName": "Three studies",
 
     "works.title": "Tools and works.",
-    "works.lead": "The developer tools run on your own machine. Some works open right in your browser; some are still being made.",
+    "works.lead":
+      "The developer tools run on your own machine. Some works open right in your browser; some aren't public yet. The research is still under way; this is how far each study has got.",
     "works.toolsTitle": "Developer tools",
     "works.artTitle": "Interactive works",
     "works.cwType": "Test check",
@@ -83,9 +90,22 @@
     "works.edType": "Styling atelier",
     "works.edStatus": "Coming soon",
     "works.edLine": "Turns outfit ideas into a styling proposal.",
-    "works.psType": "Interactive narrative",
-    "works.psStatus": "In progress",
-    "works.psLine": "A sweep of light wakes the inscriptions on a stone wall, one by one.",
+    "works.psType": "Interactive short",
+    "works.psStatus": "Not public yet",
+    "works.psLine": "Thirteen minutes into a stone chamber under the sand, and back out.",
+    "works.muTitle": "Music",
+    "works.muType": "Music",
+    "works.muStatus": "Listen here",
+    "works.muName": "Nine songs",
+    "works.muLine": "Bilingual dance tracks, from disco and funk to liquid drum and bass.",
+    "works.rsTitle": "Research",
+    "works.rsStatus": "In progress",
+    "works.leType": "Artificial life",
+    "works.leLine": "Pick a rule at random: does anything grow that can keep itself alive?",
+    "works.alType": "Symbol systems",
+    "works.alLine": "In a script no one can read, which meanings can be proved?",
+    "works.arType": "Reverse engineering",
+    "works.arLine": "How much of the source still shows in a compiled program?",
 
     "demo.steps": "Example steps",
     "facts.version": "Version",
@@ -94,7 +114,6 @@
     "facts.needs": "Needs",
     "links.github": "View on GitHub ↗",
     "ui.copy": "Copy",
-    "ui.replay": "Replay",
     "ui.spec": "Version, license and requirements",
 
     "cw.kicker": "reads one code change",
@@ -111,13 +130,14 @@
       'checkwash flags the line as ASSERT_WEAKENED: an exact equality loosened to a range.<sup><a href="#fn-2" id="ref-2a">2</a></sup>',
     "cw.body":
       'It also flags deleted asserts, new skips, looser tolerances, and CI steps that can no longer fail. Python comes first; JS/TS covers a limited set of patterns, and legitimate refactors can get flagged too.<sup><a href="#fn-3" id="ref-3a">3</a></sup>',
-    "cw.limits": "When nothing fires, it says “no known tampering pattern detected.” Not “no cheating.”",
+    "cw.limits":
+      "When nothing fires, it says “no known tampering pattern detected.” Not “no cheating.” Where an analysis stopped early, it tells you that too.",
     "cw.status": "alpha, pre-1.0",
     "cw.try":
-      "Try it: download checkwash.pyz from the v0.13.1 release, run the built-in offline examples, then check your last commit from the root of your repo.",
-    "cw.linkRelease": "Download v0.13.1 ↗",
+      "Try it: download checkwash.pyz from the v0.14.0 release, run the built-in offline examples, then check your last commit from the root of your repo.",
+    "cw.linkRelease": "Download v0.14.0 ↗",
     "cw.linkLimits": "Known limits ↗",
-    "cw.pipx": "You can also install it with pipx install checkwash==0.13.1 and run checkwash check HEAD~1..HEAD.",
+    "cw.pipx": "You can also install it with pipx install checkwash==0.14.0 and run checkwash check HEAD~1..HEAD.",
     "cw.buildersTitle": "Building a PR-review or CI tool?",
     "cw.buildersBody":
       "checkwash is designed to be embedded in tools like yours. Run it once and read the JSON; there is SARIF output and a GitHub Action too. To actually block merges, make the checkwash status check required. Formats may still change before 1.0, so pin the exact version in CI, and tell me what you'd need.",
@@ -217,27 +237,80 @@
     "ed.film": "Watch the 34-second demo ↗",
     "ed.site": "Showcase page ↗",
 
-    "ps.kicker": "interactive narrative",
+    "ps.kicker": "interactive short",
     "ps.title": "Where the light passes,<br />the words wake up.",
     "ps.lead":
-      "A WebGL journey into a stone chamber under the sand, narrated in Chinese and English. The inscriptions on the wall start as faint grooves; when a sweep of light reaches into them they light up one by one, and one of them stays.",
-    "ps.artLabel":
-      "Illustration: eight inscriptions on a dark stone wall. A band of light sweeps from left to right, the inscriptions light up in turn, and one stays lit.",
-    "ps.artCap": "An illustration, not a frame from the work.",
-    "ps.sampleLabel": "The two-minute sample",
+      "A 13-minute first-person short, narrated in Chinese and English. A light leads you into a stone chamber under the sand; a low sweep of light crosses the wall and the carvings surface one by one. You pass through a hall of columns, down a narrow stair to a chamber with no owner, and back the way you came to the entrance.",
+    "ps.c1": "Entrance court",
+    "ps.c1t": "12 s",
+    "ps.c1Alt":
+      "The entrance court: two rows of sandstone columns along a walkway in sunlight, with a Chinese subtitle telling you to follow the light to a door ahead.",
+    "ps.c2": "Light reveals the words",
+    "ps.c2t": "80 s",
+    "ps.c2Alt": "Light reveals the words: a low band of light crosses a slab carved with symbols, and the grooves it reaches stand out.",
+    "ps.c3": "A lingering mark",
+    "ps.c3t": "95 s",
+    "ps.c3Alt": "A lingering mark: the light has moved on; the left of the slab sinks back into shadow while the carvings on the right still show.",
+    "ps.shotsNote":
+      "All three are real frames from the Godot version (source 57f8735), captured on an NVIDIA GPU at balanced quality.",
+    "ps.sampleLabel": "Seven sections, 780 seconds",
     "ps.s1": "Entrance",
-    "ps.s2": "Inscribed antechamber",
-    "ps.s3": "Light reveals the words",
-    "ps.s4": "A lingering mark, a strange sound",
-    "ps.s5": "Silence",
+    "ps.s2": "Inscription room",
+    "ps.s3": "Hall of columns",
+    "ps.s4": "The stair down",
+    "ps.s5": "The ownerless chamber",
+    "ps.s6": "The way back",
+    "ps.s7": "The entrance, again",
     "ps.body":
-      "The stone is generated entirely in code: bedding, grain, worn block edges and drifted sand are all shaders, with no external textures. The inscriptions are cut into the stone, and what lights up is the bottom of each groove, not the surface. The two-minute sample is finished; the full piece is a bilingual short of about three minutes, best watched with headphones.",
-    "ps.limits": "There is no public version yet and nothing to try online. When it's ready, it will be here.",
-    "ps.facts": "TypeScript · three.js (WebGL 2) · narration in Chinese and English",
+      "The weathered stone comes from Blender scripts, with CC0 sandstone and drift-sand textures. The inscriptions are eight original symbols, turned into distance fields at run time; a shader cuts V-shaped grooves and their shadows under the low light, and what lights up is the bottom of each groove. The sound is placed in space too: the slam behind you, footsteps in the stone hall, echoes from the shaft above. Subtitles and narration can be set to different languages. Best with headphones.",
+    "ps.limits":
+      "All seven sections are finished and the whole piece has run on Linux and Windows, but there is no public version yet. When it's released, it will be here.",
+    "ps.facts":
+      "Godot 4 · desktop (Windows, Linux) · narration in Chinese and English. The first three.js web version is archived.",
+
+    "mu.name": "Music",
+    "mu.kicker": "nine songs, about 39 minutes",
+    "mu.title": "Nine songs,<br />one afternoon.",
+    "mu.lead":
+      "Nine songs made with Suno on the afternoon of 30 November 2026. Chinese and English trade lines, falsetto and chest voice take turns, and the grooves run from disco and funk to liquid drum and bass.",
+    "mu.c1": "Cover of GRAVITY: purple, pink and orange crayon lines swirling into a vortex on white.",
+    "mu.c2": "Cover of VERTIGO: three panels with glass reflections, a neon spiral over a city street, and a starburst.",
+    "mu.c3": "Cover of PULSE: a mirror ball over an empty dance floor, with a pair of white heels below.",
+    "mu.c4": "Cover of VELVET: a drop of golden honey hanging against dark velvet.",
+    "mu.c5": "Cover of SUSPEND: a cracked glass sphere floating above blue water.",
+    "mu.c6": "Cover of ECHO: a halo of pink, orange and teal around a black centre.",
+    "mu.c7": "Cover of OBSESSION: a spray-paint swirl of pink, orange and black.",
+    "mu.c8": "Cover of PRISM: a glass prism on a wooden table, casting a rainbow.",
+    "mu.c9": "Cover of FEVER: a hand drum steaming on the floor of a sunlit room.",
+    "mu.note": "Nothing downloads until you press play; each song is about 5 to 8 MB. They're listed in the order they were made.",
+
+    "rs.name": "Research",
+    "rs.kicker": "private, in progress",
+    "rs.title": "No answers yet.<br />Here's how far each has got.",
+    "rs.lead":
+      "None of the three has reached a conclusion. Each one writes down how its results will be judged before running anything; this page only states what holds so far.",
+    "rs.leName": "Leniarium",
+    "rs.leQ":
+      "Lenia is a continuous kind of artificial life: every point on the grid changes with its surroundings under one rule. Pick a rule at random: does anything grow that holds its own shape, or even moves?",
+    "rs.leNow":
+      "What holds so far: with the settings fixed, 1,024 random rules were each run 8 times, and 125 of them (about 12%) grew at least one single individual that survived the long run.",
+    "rs.leAlt":
+      "Six frames of a simulation: a small ring with a wedge cut away bursts, and the spreading wave crystallizes into a hexagonal lattice of spots that fills the frame.",
+    "rs.leCap":
+      "One perturbation experiment from Round 3: a still ring loses a wedge, and the blast wave crystallizes by t = 400 into a hexagonal lattice of about 120 spots.",
+    "rs.alQ":
+      "Suppose you find a symbol system no one can read, with only its texts, their order and a few records to go on. From finite observations, which meanings can be proved to have only one reading, which stay ambiguous, and which no amount of further looking can settle? The goal isn't to guess a translation but a method anyone can check, for deciding when you've earned the right to say you understand.",
+    "rs.alNow":
+      "So far: the research blueprint is at v0.2.1. The first goal, Goal 001, ran nine rounds of experiments plus nine rounds of independent recomputation, and is partly met. There are no confirmed new results yet, and every conclusion is waiting for human review.",
+    "rs.arQ":
+      "What facts about the source does a compiled release still give away? Which names, paths, structure and build details can be recognized, and what is the smallest set of build options that hides them all without changing what the program does?",
+    "rs.arNow":
+      "The scope, stated first: only the information handed to a reverse engineer for free, with no claim to stop the program's logic being recovered. Early exploration on small purpose-built programs showed that in that setting the binaries carried no information of their own, so Phase 1 moves to releases built by real toolchains. Phase 1's preregistration is done (32 predictions, 18 tamper tests); the experiments come next.",
+    "rs.note": "All three repositories are private, so there are no links. Happy to talk about them by email.",
 
     "ct.title": "Write to me.",
     "ct.lead":
-      "A tool won't run in your setup, or flagged the wrong thing, or missed something? Want to plug checkwash into your PR review or CI? Want to talk about a styling proposal with Editorial Doll, or just about procedural painting? All welcome, in English or 中文.",
+      "A tool won't run in your setup, or flagged the wrong thing, or missed something? Want to plug checkwash into your PR review or CI? Want to talk about a styling proposal with Editorial Doll, or just about procedural painting, the songs or the research? All welcome, in English or 中文.",
     "ct.mail": "Email me",
     "ct.copy": "Copy address",
     "ct.issues": "Report a problem:",
@@ -1104,47 +1177,17 @@
     io.observe(fig);
   }
 
-  // The Returning Passage illustration: the light sweep is CSS animation on
-  // data-state="play"; "final" (the HTML default) is the resting picture.
-  function initSweep(id) {
-    const fig = document.getElementById(id);
-    if (!fig) return;
-
-    function play() {
-      fig.dataset.state = "idle";
-      // Drop the running animations before starting them again.
-      void fig.getBoundingClientRect();
-      fig.dataset.state = "play";
-    }
-
-    let io = null;
-    const replay = fig.querySelector(".replay");
-    if (replay) {
-      replay.addEventListener("click", () => {
-        if (io) {
-          io.disconnect();
-          io = null;
-        }
-        if (motionOK()) play();
-        else fig.dataset.state = "final";
-      });
-    }
-
-    if (!motionOK() || !("IntersectionObserver" in window)) return;
-
-    fig.dataset.state = "idle";
-    io = new IntersectionObserver(
-      (entries) => {
-        const e = entries[entries.length - 1];
-        if (e.isIntersecting && e.intersectionRatio >= 0.39) {
-          io.disconnect();
-          io = null;
-          play();
-        }
-      },
-      { threshold: 0.4 }
+  // The songs use the browser's own <audio controls preload="none">, which
+  // work without this script. The only addition: starting one pauses the rest.
+  function initMusic() {
+    const players = Array.from(document.querySelectorAll(".track-audio"));
+    players.forEach((a) =>
+      a.addEventListener("play", () => {
+        players.forEach((other) => {
+          if (other !== a && !other.paused) other.pause();
+        });
+      })
     );
-    io.observe(fig);
   }
 
   /* ------------------------------------------------------------------ *
@@ -1282,20 +1325,15 @@
         ["after", 1400],
         ["flagged", 3400],
       ]);
-      initSweep("passage-art");
+      initMusic();
       initCopy();
     } catch (err) {
       // Anything unexpected: fall back to the static page, which shows the
       // final state of everything and hides the controls that need JS.
       console.error(err);
       root.className = "no-js";
-      [
-        ["demo-cw", "flagged"],
-        ["passage-art", "final"],
-      ].forEach(([id, s]) => {
-        const fig = document.getElementById(id);
-        if (fig) fig.dataset.state = s;
-      });
+      const demo = document.getElementById("demo-cw");
+      if (demo) demo.dataset.state = "flagged";
       document.querySelectorAll(".hero-fallback").forEach((img) => img.removeAttribute("aria-hidden"));
     }
 

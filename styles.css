@@ -1,8 +1,8 @@
 /* ==========================================================================
    Nelson — taipei49314.github.io
-   Two surfaces, like gallery lighting: NIGHT (hero, works, boundary-unpack, Starry Night) and
-   GESSO (checkwash, Editorial Doll, contact, footer), plus a SAND variant of
-   night for The Returning Passage. Two meaning colours: gold = something
+   Two surfaces, like gallery lighting: NIGHT (hero, works, boundary-unpack,
+   Starry Night, research) and GESSO (checkwash, Editorial Doll, music,
+   contact, footer), plus a SAND variant of night for The Returning Passage. Two meaning colours: gold = something
    lines up, signal red = something got weaker. System fonts only, no
    dependencies.
 
@@ -156,14 +156,6 @@ sup a {
   font-family: var(--mono);
 }
 
-/* The shared SVG defs take no space. */
-.sprite {
-  position: absolute;
-  width: 0;
-  height: 0;
-  overflow: hidden;
-}
-
 .sr-only {
   position: absolute;
   width: 1px;
@@ -185,6 +177,7 @@ sup a {
 .no-js .replay {
   display: none;
 }
+/* The <audio> players are the browser's own and work without app.js. */
 
 /* ---------- Surfaces ---------- */
 
@@ -1182,7 +1175,7 @@ html:not(.is-scrub) .step[data-step="3"] {
   content: " ✓";
 }
 
-/* Replay button (demos and the Returning Passage sweep) */
+/* Replay button (a demo may have one; none does at the moment) */
 .replay {
   display: none;
   margin-top: 10px;
@@ -1599,11 +1592,39 @@ html:not(.is-scrub) .step[data-step="3"] {
   background: #000;
 }
 
-.work-art img,
-.work-art .pa-svg {
+.work-art img {
   width: 100%;
   height: 100%;
   object-fit: cover;
+}
+
+/* Music: a 3 x 3 wall of the nine covers, each cropped to fill its cell. */
+.work-art-mu {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-rows: repeat(3, minmax(0, 1fr));
+  gap: 2px;
+  background: var(--night-2);
+}
+
+.work-art-mu img {
+  min-height: 0;
+}
+
+/* Research text panels: the same panel as the tools', in night colours
+   (two classes, so this wins over .work-art-cw further down). */
+.work-art-cw.work-art-rs {
+  background: #101626;
+  color: var(--night-ink);
+}
+
+.work-art-rs .wa-cmd {
+  color: var(--night-ink-2);
+}
+
+.work-art-rs .wa-add {
+  color: var(--night-ink);
+  background-image: linear-gradient(transparent 56%, rgba(211, 178, 124, 0.38) 56%, rgba(211, 178, 124, 0.38) 92%, transparent 92%);
 }
 
 .work-art-ed {
@@ -1690,7 +1711,8 @@ html:not(.is-scrub) .step[data-step="3"] {
   color: var(--night-ink-2);
 }
 
-/* Two groups, developer tools and interactive works, each with its own grid. */
+/* Four groups (developer tools, interactive works, music, research), each
+   with its own grid. */
 .work-group {
   margin-top: clamp(40px, 7vh, 72px);
   font-size: 15px;
@@ -1820,10 +1842,6 @@ html:not(.is-scrub) .step[data-step="3"] {
   color: var(--sand-ink);
 }
 
-.surface-sand .replay {
-  border-color: rgba(237, 226, 207, 0.4);
-}
-
 /* The work's own title face: system serifs, as in its docs/DESIGN.md. */
 .passage .display {
   font-family: "Iowan Old Style", "Palatino Linotype", Palatino, "Noto Serif TC", "Noto Serif CJK TC", PMingLiU, serif;
@@ -1831,175 +1849,27 @@ html:not(.is-scrub) .step[data-step="3"] {
   letter-spacing: 0.01em;
 }
 
-.passage-art {
-  margin-top: clamp(36px, 6vh, 64px);
+/* Three 16:9 screenshots: equal columns; on phones they stack. */
+.triptych-even {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
-.passage-art .pa-svg {
-  width: 100%;
-  height: auto;
-  border-radius: 20px;
+@media (max-width: 599px) {
+  .triptych-even {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.surface-sand .frame {
   border: 1px solid var(--sand-line);
 }
 
-.pa-caption {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px 16px;
-  margin-top: 12px;
-  font-size: 15px;
+.surface-sand .shot figcaption {
   color: var(--sand-ink-2);
 }
 
-.pa-caption .replay {
-  margin-top: 0;
-}
-
-/* Glyph layers: lit lower lip, dark groove, glow. The plain rules are the
-   resting picture ("final"); "idle" is before the sweep, "play" runs it. */
-.pa-glyph .g-hi {
-  stroke: #9c8463;
-  stroke-width: 4;
-  opacity: 0.85;
-}
-
-.pa-glyph .g-cut {
-  stroke: #0b0806;
-  stroke-width: 4;
-}
-
-.pa-glyph .g-halo {
-  stroke: var(--sand-gold);
-  stroke-width: 12;
-  opacity: 0;
-}
-
-.pa-glyph .g-lit {
-  stroke: #f6dfaa;
-  stroke-width: 2.2;
-  opacity: 0;
-}
-
-.pa-glyph.is-last .g-halo {
-  opacity: 0.3;
-}
-
-.pa-glyph.is-last .g-lit {
-  opacity: 0.95;
-}
-
-.pa-band {
-  opacity: 0;
-}
-
-.passage-art[data-state="idle"] .g-hi {
-  opacity: 0.22;
-}
-
-.passage-art[data-state="idle"] .is-last .g-halo,
-.passage-art[data-state="idle"] .is-last .g-lit {
-  opacity: 0;
-}
-
-/* The band moves at a constant speed; each glyph's --d is when it reaches
-   that glyph, so the glyphs wake in the order the light passes them. */
-.passage-art[data-state="play"] .pa-band {
-  animation: pa-sweep 4.8s linear both;
-}
-
-.passage-art[data-state="play"] .g-hi {
-  animation: pa-groove 1.2s var(--ease) var(--d, 0s) both;
-}
-
-.passage-art[data-state="play"] .g-halo {
-  animation: pa-halo 2.6s var(--ease) var(--d, 0s) both;
-}
-
-.passage-art[data-state="play"] .g-lit {
-  animation: pa-lit 2.6s var(--ease) var(--d, 0s) both;
-}
-
-.passage-art[data-state="play"] .is-last .g-halo {
-  animation-name: pa-halo-stay;
-}
-
-.passage-art[data-state="play"] .is-last .g-lit {
-  animation-name: pa-lit-stay;
-}
-
-@keyframes pa-sweep {
-  0% {
-    transform: translateX(0);
-    opacity: 0;
-  }
-  8% {
-    opacity: 1;
-  }
-  92% {
-    opacity: 1;
-  }
-  100% {
-    transform: translateX(1100px);
-    opacity: 0;
-  }
-}
-
-@keyframes pa-groove {
-  from {
-    opacity: 0.22;
-  }
-  to {
-    opacity: 0.85;
-  }
-}
-
-@keyframes pa-halo {
-  0% {
-    opacity: 0;
-  }
-  14% {
-    opacity: 0.5;
-  }
-  100% {
-    opacity: 0;
-  }
-}
-
-@keyframes pa-lit {
-  0% {
-    opacity: 0;
-  }
-  12% {
-    opacity: 1;
-  }
-  100% {
-    opacity: 0;
-  }
-}
-
-@keyframes pa-halo-stay {
-  0% {
-    opacity: 0;
-  }
-  14% {
-    opacity: 0.5;
-  }
-  100% {
-    opacity: 0.3;
-  }
-}
-
-@keyframes pa-lit-stay {
-  0% {
-    opacity: 0;
-  }
-  12% {
-    opacity: 1;
-  }
-  100% {
-    opacity: 0.95;
-  }
+.surface-sand .shot figcaption strong {
+  color: var(--sand-ink);
 }
 
 .sample {
@@ -2048,6 +1918,165 @@ html:not(.is-scrub) .step[data-step="3"] {
 
 .ps-facts {
   margin-top: 14px;
+}
+
+/* ==========================================================================
+   MUSIC (gesso)
+   ========================================================================== */
+
+/* Phones: one row per song, small cover on the left. From 700px: cards with
+   the cover on top, two then three across. */
+.tracks {
+  list-style: none;
+  margin: clamp(36px, 6vh, 64px) 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+}
+
+.track {
+  display: grid;
+  grid-template-columns: 84px minmax(0, 1fr);
+  align-items: center;
+  gap: 14px;
+  padding: 10px;
+  border: 1px solid var(--gesso-line);
+  border-radius: 16px;
+  background: var(--gesso-panel);
+}
+
+.track-cover {
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: 10px;
+  background: var(--ink);
+}
+
+.track-cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.track-body {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+}
+
+.track-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 10px;
+  font-size: 16px;
+  line-height: 1.3;
+}
+
+.track-title strong {
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.track-no,
+.track-len {
+  font-size: 12px;
+  color: var(--ink-3);
+}
+
+.track-len {
+  margin-left: auto;
+}
+
+.track-audio {
+  display: block;
+  width: 100%;
+  height: 40px;
+}
+
+@media (min-width: 700px) {
+  .tracks {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+  }
+
+  .track {
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+    padding: 12px 12px 14px;
+    border-radius: 20px;
+  }
+
+  .track-cover {
+    border-radius: 12px;
+  }
+}
+
+@media (min-width: 1000px) {
+  .tracks {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.tracks-note {
+  margin-top: 16px;
+}
+
+/* ==========================================================================
+   RESEARCH (night)
+   ========================================================================== */
+
+.study {
+  display: grid;
+  gap: 14px 48px;
+  margin-top: clamp(40px, 7vh, 72px);
+  padding-top: clamp(28px, 4vh, 40px);
+  border-top: 1px solid var(--night-line);
+}
+
+@media (min-width: 860px) {
+  .study {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  }
+}
+
+.study-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 12px;
+  margin-bottom: 6px;
+  font-size: 13px;
+  color: var(--night-ink-2);
+}
+
+.study-name {
+  font-size: clamp(24px, 2.6vw, 32px);
+  line-height: 1.25;
+}
+
+.study-body {
+  display: grid;
+  gap: 14px;
+  max-width: 720px;
+  color: var(--night-ink-2);
+}
+
+.study-body > p:first-child {
+  color: var(--night-ink);
+  font-size: clamp(17px, 1.6vw, 19px);
+}
+
+.study-fig {
+  margin-top: 8px;
+}
+
+.study-fig figcaption {
+  margin-top: 10px;
+}
+
+.research-note {
+  margin-top: clamp(40px, 7vh, 64px);
 }
 
 /* ==========================================================================
@@ -2234,7 +2263,7 @@ html:not(.is-scrub) .step[data-step="3"] {
     transform: none;
   }
 
-  /* The light sweep already rests on its final state; nothing to replay. */
+  /* Demos already rest on their final state; nothing to replay. */
   .js .replay {
     display: none;
   }

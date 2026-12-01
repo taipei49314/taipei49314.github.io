@@ -4,9 +4,9 @@
 // and with prefers-reduced-motion, takes screenshots at fixed points of the
 // story, and fails on: page errors, console errors, missing English strings,
 // failed requests or HTTP errors, the wrong layout mode, horizontal page
-// scroll, a blank hero canvas at E, images that never load, a demo or the
-// light sweep that never finishes, and demo buttons or the language toggle
-// that do nothing.
+// scroll, a blank hero canvas at E, images that never load, a demo that
+// never finishes, demo buttons or the language toggle that do nothing, and
+// any song that starts downloading before someone presses play.
 //
 // Usage: node tools/shoot.mjs --width 375 --out shots/375
 //        (serve _site first, e.g. on http://127.0.0.1:8080/)
@@ -62,6 +62,10 @@ async function run(browser, lang, motion) {
   page.on("requestfailed", (r) => fail(`requestfailed: ${r.url()} ${r.failure() ? r.failure().errorText : ""}`));
   page.on("response", (r) => {
     if (r.status() >= 400) fail(`http ${r.status()}: ${r.url()}`);
+  });
+  // The songs are preload="none": nothing may fetch them until play.
+  page.on("request", (r) => {
+    if (/\.mp3(\?|$)/.test(r.url())) fail(`song fetched without play: ${r.url()}`);
   });
 
   const shot = async (label, opts = {}) => {
@@ -152,9 +156,13 @@ async function run(browser, lang, motion) {
       ["11-starry", "#starry", "start", 1200],
       ["12-gallery", ".gallery:not(.triptych)", "start", 1500],
       ["13-passage", "#passage", "start", 900],
-      ["14-passage-sweep", "#passage-art", "center", 6400],
-      ["15-contact", "#contact", "start", 700],
-      ["16-footer", "footer", "start", 500],
+      ["14-passage-shots", "#passage .triptych", "center", 900],
+      ["15-music", "#music", "start", 900],
+      ["16-music-tracks", ".tracks", "start", 900],
+      ["17-research", "#research", "start", 900],
+      ["18-research-studies", "#aletheia", "start", 600],
+      ["19-contact", "#contact", "start", 700],
+      ["20-footer", "footer", "start", 500],
     ];
     for (const [label, sel, block, ms] of stops) {
       if (sel && !(await scrollIntoView(sel, block))) fail(`missing ${sel}`);
@@ -163,21 +171,9 @@ async function run(browser, lang, motion) {
       await overflow(label);
     }
 
-    // The sweep is 25 CSS animations: the light band plus three layers of each
-    // of the eight glyphs. All of them must have run to the end.
-    const states = await page.evaluate(() => {
-      const art = document.getElementById("passage-art");
-      const anims = art.getAnimations ? art.getAnimations({ subtree: true }) : [];
-      return {
-        cw: document.getElementById("demo-cw").dataset.state,
-        sweep: art.dataset.state,
-        finished: anims.filter((a) => a.playState === "finished").length,
-        unfinished: anims.filter((a) => a.playState !== "finished").length,
-      };
-    });
-    result.notes.push(`demo end states: ${JSON.stringify(states)}`);
-    if (states.cw !== "flagged") fail(`checkwash demo did not finish: ${JSON.stringify(states)}`);
-    if (states.sweep !== "play" || states.finished < 25 || states.unfinished) fail(`light sweep did not play to the end: ${JSON.stringify(states)}`);
+    const cw = await page.evaluate(() => document.getElementById("demo-cw").dataset.state);
+    result.notes.push(`checkwash demo end state: ${cw}`);
+    if (cw !== "flagged") fail(`checkwash demo did not finish: ${cw}`);
   } else {
     // Static article: scroll through so lazy images load, then one full page.
     const height = await page.evaluate(() => document.documentElement.scrollHeight);
@@ -189,8 +185,6 @@ async function run(browser, lang, motion) {
     await wait(500);
     await shot("01-top");
     await overflow("static page");
-    const sweep = await page.evaluate(() => document.getElementById("passage-art").dataset.state);
-    if (sweep !== "final") fail(`static page shows the light sweep in state "${sweep}", expected "final"`);
     // Readable viewport-sized views of the static article (the full-page
     // image is too tall to inspect at phone widths).
     for (const [label, sel] of [
@@ -202,8 +196,10 @@ async function run(browser, lang, motion) {
       ["08-editorial-doll", "#editorial-doll"],
       ["09-starry", "#starry"],
       ["10-gallery", ".gallery:not(.triptych)"],
-      ["11-passage-art", "#passage-art"],
-      ["12-contact", "#contact"],
+      ["11-passage-shots", "#passage .triptych"],
+      ["12-music", ".tracks"],
+      ["13-research", "#research"],
+      ["14-contact", "#contact"],
     ]) {
       if (!(await scrollIntoView(sel, "start"))) fail(`missing ${sel}`);
       await wait(250);
