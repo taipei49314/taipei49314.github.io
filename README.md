@@ -151,8 +151,7 @@ case study in the same folder describes it: a stationary closed ring of
 
 `assets/music/` holds the nine songs as the MP3 files from Suno, unchanged, and
 their covers resized from 1024×1024 to 640×640 JPEG with ffmpeg 9.0.1
-(`scale=640:640:flags=lanczos`, `-q:v 3`). Order is creation time. A tenth cover,
-PARADOX, has no song yet and is not on the page.
+(`scale=640:640:flags=lanczos`, `-q:v 3`). Order is creation time.
 
 | Song | MP3 bytes | MP3 sha256 | Cover source sha256 | Cover sha256 |
 | --- | ---: | --- | --- | --- |
