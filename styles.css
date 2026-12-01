@@ -2135,6 +2135,10 @@ html:not(.is-scrub) .step[data-step="3"] {
   color: var(--ink);
 }
 
+.issues.channels {
+  margin-top: 4px;
+}
+
 .whoami {
   margin-top: 36px;
   font-size: 15px;
