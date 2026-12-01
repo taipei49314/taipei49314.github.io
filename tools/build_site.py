@@ -5,7 +5,7 @@ PNG, so their provenance and sha256 stay checkable (see README). The deployed
 copy is lighter: every assets/worlds/*.png becomes a WebP, The Starry Night
 also gets a JPEG for link previews (og:image), and index.html / app.js are
 rewritten to point at the converted files. Every other folder under assets/
-(already WebP or JPEG) is copied as is. Fails if a reference is left
+(already WebP, JPEG or MP3) is copied as is. Fails if a reference is left
 dangling.
 
 Usage: python tools/build_site.py --out _site   (needs Pillow)
@@ -25,7 +25,7 @@ ROOT = Path(__file__).resolve().parent.parent
 PAGES = ["index.html", "styles.css", "app.js"]
 REWRITE = ["index.html", "app.js"]
 WORLDS = Path("assets/worlds")
-COPIED = [Path("assets/starry"), Path("assets/looks")]
+COPIED = [Path("assets/starry"), Path("assets/looks"), Path("assets/passage"), Path("assets/music"), Path("assets/research")]
 OG_IMAGE = "starry-night-e"
 WEBP_QUALITY = 82
 JPEG_QUALITY = 86
